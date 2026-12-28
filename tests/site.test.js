@@ -14,7 +14,7 @@ test('every element referenced by the app exists in the page', () => {
 });
 
 test('all visualisation and direction controls are present', () => {
-  for (const variant of ['dual-mesh', 'single-mesh', 'cnc-grille', 'hand-drilled']) {
+  for (const variant of ['dual-mesh', 'single-mesh', 'kerf-mesh', 'hand-drilled']) {
     assert.match(html, new RegExp(`data-variant=["']${variant}["']`));
   }
   for (const direction of ['left', 'right']) {
