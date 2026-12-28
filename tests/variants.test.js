@@ -53,6 +53,7 @@ test('wooden variants contain the intended one-piece patterns', () => {
   const kerf = getDoorPanels(0, 'kerf-mesh')[0];
   const hand = getDoorPanels(0, 'hand-drilled')[0];
   assert.equal(kerf.kerf.diamonds.length, 42);
+  assert.equal(kerf.kerf.slits.length, 74);
   assert.equal(kerf.kerf.strandWidth, 0.8);
   assert.equal(kerf.cutouts, undefined);
   assert.ok(kerf.kerf.diamonds.every((diamond) => (
@@ -80,6 +81,18 @@ test('kerf diamonds stay inside the expanded lattice opening', () => {
   for (const diamond of diamonds) {
     assert.ok(Math.abs(diamond.x - opening.x) + diamond.rx <= opening.width / 2);
     assert.ok(Math.abs(diamond.z - opening.z) + diamond.rz <= opening.height / 2);
+  }
+});
+
+test('kerf slits stay within the solid top and bottom rails', () => {
+  const { slits } = getDoorPanels(0, 'kerf-mesh')[0].kerf;
+  assert.equal(slits.filter((slit) => slit.z1 > 0).length, 37);
+  assert.equal(slits.filter((slit) => slit.z1 < 0).length, 37);
+  for (const slit of slits) {
+    assert.ok(slit.x >= -27 && slit.x <= 27);
+    const inTopRail = slit.z1 >= 13 && slit.z2 <= 20;
+    const inBottomRail = slit.z1 >= -20 && slit.z2 <= -16;
+    assert.ok(inTopRail || inBottomRail);
   }
 });
 
