@@ -30,14 +30,20 @@ export function getDoorLayout(open) {
 
 function getKerfPattern() {
   const diamonds = [];
+  const slits = [];
   for (const x of [-21, -14, -7, 0, 7, 14, 21]) {
     for (const z of [-11.5, -7.5, -3.5, 0.5, 4.5, 8.5]) {
       diamonds.push({ x, z, rx: 3.5, rz: 2 });
     }
   }
+  for (let x = -27; x <= 27; x += 1.5) {
+    slits.push({ x, z1: 13.5, z2: 19.5 });
+    slits.push({ x, z1: -19.5, z2: -16.5 });
+  }
   return {
     opening: { x: 0, z: -1.5, width: 56, height: 29, radius: 0 },
     diamonds,
+    slits,
     strandWidth: 0.8
   };
 }

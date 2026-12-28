@@ -32,7 +32,7 @@ const presets = {
 };
 const variantInfo = {
   'kerf-mesh': {
-    description: 'A dense expanded kerf-cut lattice with 42 smaller diamond cells and 8 mm wooden strands. Strength and stretch require a physical prototype.'
+    description: 'Fine kerf slits in the solid top and bottom rails, plus 42 expanded diamond cells with 8 mm wooden strands. Strength and stretch require a physical prototype.'
   }
 };
 const view = {
@@ -209,10 +209,35 @@ function getKerfOpeningPath(door, y) {
   }, 6).map((point) => projectPoint(point, view));
 }
 
+function drawKerfSlits(door) {
+  context.save();
+  context.strokeStyle = '#5b3d26';
+  context.lineWidth = 0.85;
+  context.lineCap = 'round';
+  for (const slit of door.kerf.slits) {
+    const start = projectPoint([
+      door.centerX + slit.x,
+      door.y - 0.06,
+      door.centerZ + slit.z1
+    ], view);
+    const end = projectPoint([
+      door.centerX + slit.x,
+      door.y - 0.06,
+      door.centerZ + slit.z2
+    ], view);
+    context.beginPath();
+    context.moveTo(start.x, start.y);
+    context.lineTo(end.x, end.y);
+    context.stroke();
+  }
+  context.restore();
+}
+
 function drawKerfDoor(door) {
   const frontOpening = getKerfOpeningPath(door, door.y - 0.02);
   const backOpening = getKerfOpeningPath(door, door.y + door.depth);
   drawDoorFrame(door, [frontOpening], [backOpening]);
+  drawKerfSlits(door);
   context.save();
   tracePath(frontOpening);
   context.clip();

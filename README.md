@@ -8,7 +8,7 @@ A dependency-free interactive 3D concept viewer for a 190 × 40 × 50 cm TV benc
 
 ## Door visualisation
 
-The page keeps only the **kerf-cut wood mesh** concept: 42 smaller diamond cells, 8 mm wooden strands, square outer corners, and a solid one-piece border. The denser pattern provides more wood and less open space than the previous visualisation.
+The page keeps only the **kerf-cut wood mesh** concept: 74 fine slits in the solid top and bottom rails, 42 expanded diamond cells in the centre, 8 mm wooden strands, square outer corners, and a solid one-piece border. The rail slits make the kerf cuts visible rather than showing only a generic mesh.
 
 This is illustrative only, not a fabrication-ready cutting file. Strength, stability, and actual stretch require a physical prototype.
 
