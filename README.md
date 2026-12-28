@@ -10,10 +10,10 @@ A dependency-free interactive 3D concept viewer for a 190 × 40 × 50 cm TV benc
 
 - **Dual wire mesh:** the original pair of 33 × 40 cm bypass panels.
 - **Single wire mesh:** one 64 × 40 cm panel that slides left or right and parks over the selected side bay.
-- **CNC wood grille:** a one-piece wooden concept with eight rounded slots.
+- **Kerf-cut wood mesh:** an expanded lattice concept with 30 diamond cells, fine wooden strands, and a solid one-piece border.
 - **Hand-drilled wood:** a one-piece wooden concept with fifteen 60 mm holes.
 
-The wooden patterns are illustrative only, not fabrication-ready cutting files.
+The wooden patterns are illustrative only, not fabrication-ready cutting files. The kerf-cut lattice represents an expanded stretchable mesh; its strength, stability, and actual stretch require a physical prototype.
 
 ## Run locally
 
@@ -35,7 +35,7 @@ Open `http://127.0.0.1:8000` in a modern browser. No installation or build step 
 
 ## Concept assumptions
 
-The carcass uses the original 190 × 40 × 50 cm dimensions and 18 mm boards. Single panels travel 62.5 cm on a full-width surface-mounted track. The tracks add depth beyond the 40 cm carcass, and an open single panel covers the selected side bay. Final structure, hardware clearances, ventilation, joinery, pattern spacing, and construction dimensions must be verified before fabrication.
+The carcass uses the original 190 × 40 × 50 cm dimensions and 18 mm boards. Single panels travel 62.5 cm on a full-width surface-mounted track. The tracks add depth beyond the 40 cm carcass, and an open single panel covers the selected side bay. Final structure, hardware clearances, ventilation, joinery, pattern spacing, and construction dimensions must be verified before fabrication. Kerf-cut mesh is particularly sensitive to strand width, cut spacing, material direction, and repeated stretching.
 
 ## Checks
 

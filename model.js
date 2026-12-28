@@ -28,12 +28,26 @@ export function getDoorLayout(open) {
   };
 }
 
+function getKerfPattern() {
+  const diamonds = [];
+  for (const x of [-22.5, -13.5, -4.5, 4.5, 13.5, 22.5]) {
+    for (const z of [-12, -7, -2, 3, 8]) {
+      diamonds.push({ x, z, rx: 4.5, rz: 2.5 });
+    }
+  }
+  return {
+    opening: { x: 0, z: -1.5, width: 56, height: 29, radius: 2 },
+    diamonds,
+    strandWidth: 0.45
+  };
+}
+
 export function getDoorPanels(open, variant = 'dual-mesh', direction = 'right') {
   if (variant === 'dual-mesh') {
     const layout = getDoorLayout(open);
     return [layout.left, layout.right];
   }
-  if (!['single-mesh', 'cnc-grille', 'hand-drilled'].includes(variant)) {
+  if (!['single-mesh', 'kerf-mesh', 'hand-drilled'].includes(variant)) {
     throw new RangeError(`Unknown door variant: ${variant}`);
   }
   if (!['left', 'right'].includes(direction)) {
@@ -62,18 +76,18 @@ export function getDoorPanels(open, variant = 'dual-mesh', direction = 'right') 
       meshSpacing: 2
     }];
   }
+  if (variant === 'kerf-mesh') {
+    return [{
+      ...shared,
+      frame: 4,
+      color: '#d2a56d',
+      kerf: getKerfPattern()
+    }];
+  }
   const cutouts = [];
-  if (variant === 'cnc-grille') {
-    for (const x of [-18, -6, 6, 18]) {
-      for (const z of [-9.5, 6.5]) {
-        cutouts.push({ shape: 'roundedRect', x, z, width: 8, height: 11, radius: 3.5 });
-      }
-    }
-  } else {
-    for (const x of [-20, -10, 0, 10, 20]) {
-      for (const z of [-12, -2, 8]) {
-        cutouts.push({ shape: 'circle', x, z, radius: 3 });
-      }
+  for (const x of [-20, -10, 0, 10, 20]) {
+    for (const z of [-12, -2, 8]) {
+      cutouts.push({ shape: 'circle', x, z, radius: 3 });
     }
   }
   return [{

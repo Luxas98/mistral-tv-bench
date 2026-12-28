@@ -39,9 +39,9 @@ const variantInfo = {
     single: true,
     description: 'One 64 × 40 cm wire-mesh panel. Opening it parks the panel over the selected side bay.'
   },
-  'cnc-grille': {
+  'kerf-mesh': {
     single: true,
-    description: 'A one-piece wooden concept with eight rounded slots. This is a visualisation, not a CNC cutting file.'
+    description: 'An expanded kerf-cut wood lattice with fine diamond strands and a solid one-piece border. Strength and stretch require a physical prototype.'
   },
   'hand-drilled': {
     single: true,
@@ -186,12 +186,10 @@ function drawHandle(door) {
   context.stroke();
 }
 
-function drawPerforatedDoor(door) {
+function drawDoorFrame(door, frontHoles, backHoles) {
   const outerFront = roundedRectPoints(door).map((point) => projectPoint(point, view));
   const outerBack = roundedRectPoints({ ...door, y: door.y + door.depth })
     .map((point) => projectPoint(point, view));
-  const frontHoles = getCutoutPaths(door, door.y - 0.02);
-  const backHoles = getCutoutPaths(door, door.y + door.depth);
   drawCompoundPolygon(outerBack, backHoles, '#8a6742');
   for (let index = 0; index < outerFront.length; index += 1) {
     const next = (index + 1) % outerFront.length;
@@ -201,6 +199,57 @@ function drawPerforatedDoor(door) {
     );
   }
   drawCompoundPolygon(outerFront, frontHoles, door.color, 'rgba(83, 55, 31, 0.65)', 0.8);
+}
+
+function drawPerforatedDoor(door) {
+  drawDoorFrame(
+    door,
+    getCutoutPaths(door, door.y - 0.02),
+    getCutoutPaths(door, door.y + door.depth)
+  );
+  drawHandle(door);
+}
+
+function getKerfOpeningPath(door, y) {
+  const opening = door.kerf.opening;
+  return roundedRectPoints({
+    centerX: door.centerX + opening.x,
+    y,
+    centerZ: door.centerZ + opening.z,
+    width: opening.width,
+    height: opening.height,
+    radius: opening.radius
+  }, 6).map((point) => projectPoint(point, view));
+}
+
+function drawKerfDoor(door) {
+  const frontOpening = getKerfOpeningPath(door, door.y - 0.02);
+  const backOpening = getKerfOpeningPath(door, door.y + door.depth);
+  drawDoorFrame(door, [frontOpening], [backOpening]);
+  context.save();
+  tracePath(frontOpening);
+  context.clip();
+  context.lineCap = 'round';
+  context.lineJoin = 'round';
+  for (const diamond of door.kerf.diamonds) {
+    const centerX = door.centerX + diamond.x;
+    const centerZ = door.centerZ + diamond.z;
+    const y = door.y - 0.08;
+    const points = [
+      [centerX, y, centerZ + diamond.rz],
+      [centerX + diamond.rx, y, centerZ],
+      [centerX, y, centerZ - diamond.rz],
+      [centerX - diamond.rx, y, centerZ]
+    ].map((point) => projectPoint(point, view));
+    tracePath(points);
+    context.strokeStyle = '#8a6742';
+    context.lineWidth = clamp(view.scale * door.kerf.strandWidth * 1.5, 1.2, 5);
+    context.stroke();
+    context.strokeStyle = door.color;
+    context.lineWidth = clamp(view.scale * door.kerf.strandWidth, 0.8, 3);
+    context.stroke();
+  }
+  context.restore();
   drawHandle(door);
 }
 
@@ -259,7 +308,8 @@ function drawWireDoor(door) {
 }
 
 function drawDoor(door) {
-  if (door.cutouts) drawPerforatedDoor(door);
+  if (door.kerf) drawKerfDoor(door);
+  else if (door.cutouts) drawPerforatedDoor(door);
   else drawWireDoor(door);
 }
 

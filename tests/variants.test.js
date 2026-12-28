@@ -50,36 +50,43 @@ test('single-panel variants use one full-width track instead of bypass tracks', 
 });
 
 test('wooden variants contain the intended one-piece patterns', () => {
-  const cnc = getDoorPanels(0, 'cnc-grille')[0];
+  const kerf = getDoorPanels(0, 'kerf-mesh')[0];
   const hand = getDoorPanels(0, 'hand-drilled')[0];
-  assert.equal(cnc.cutouts.length, 8);
-  assert.ok(cnc.cutouts.every((cutout) => (
-    cutout.shape === 'roundedRect' &&
-    cutout.width === 8 &&
-    cutout.height === 11 &&
-    cutout.radius === 3.5
+  assert.equal(kerf.kerf.diamonds.length, 30);
+  assert.equal(kerf.kerf.strandWidth, 0.45);
+  assert.equal(kerf.cutouts, undefined);
+  assert.ok(kerf.kerf.diamonds.every((diamond) => (
+    diamond.rx === 4.5 && diamond.rz === 2.5
   )));
   assert.equal(hand.cutouts.length, 15);
   assert.ok(hand.cutouts.every((cutout) => cutout.shape === 'circle' && cutout.radius === 3));
 });
 
-test('pattern cutouts preserve side, bottom, and top rails', () => {
-  for (const variant of ['cnc-grille', 'hand-drilled']) {
-    const panel = getDoorPanels(0, variant)[0];
-    for (const cutout of panel.cutouts) {
-      const halfWidth = cutout.shape === 'circle' ? cutout.radius : cutout.width / 2;
-      const halfHeight = cutout.shape === 'circle' ? cutout.radius : cutout.height / 2;
-      assert.ok(Math.abs(cutout.x) + halfWidth <= panel.width / 2 - 4);
-      assert.ok(cutout.z + halfHeight <= panel.height / 2 - 7);
-      assert.ok(cutout.z - halfHeight >= -panel.height / 2 + 4);
-    }
+test('hand-drilled cutouts preserve side, bottom, and top rails', () => {
+  const panel = getDoorPanels(0, 'hand-drilled')[0];
+  for (const cutout of panel.cutouts) {
+    assert.ok(Math.abs(cutout.x) + cutout.radius <= panel.width / 2 - 4);
+    assert.ok(cutout.z + cutout.radius <= panel.height / 2 - 7);
+    assert.ok(cutout.z - cutout.radius >= -panel.height / 2 + 4);
+  }
+});
+
+test('kerf diamonds stay inside the expanded lattice opening', () => {
+  const panel = getDoorPanels(0, 'kerf-mesh')[0];
+  const { opening, diamonds } = panel.kerf;
+  assert.equal(opening.width, 56);
+  assert.equal(opening.height, 29);
+  assert.equal(opening.z, -1.5);
+  for (const diamond of diamonds) {
+    assert.ok(Math.abs(diamond.x - opening.x) + diamond.rx <= opening.width / 2);
+    assert.ok(Math.abs(diamond.z - opening.z) + diamond.rz <= opening.height / 2);
   }
 });
 
 test('door variants leave the carcass unchanged', () => {
   const withoutTracks = (model) => model.boxes.filter((box) => !box.name.endsWith('-track'));
   const expected = withoutTracks(buildModel(0));
-  for (const variant of ['single-mesh', 'cnc-grille', 'hand-drilled']) {
+  for (const variant of ['single-mesh', 'kerf-mesh', 'hand-drilled']) {
     assert.deepEqual(withoutTracks(buildModel(0, { variant })), expected);
   }
 });
