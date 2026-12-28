@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Interactive 3D concept for an oak TV bench with rounded sliding mesh doors." />
+    <meta name="description" content="Compare interactive 3D TV bench concepts with wire mesh, a one-piece CNC grille, and a hand-drilled wooden panel." />
     <title>TV Bench — Interactive 3D Concept</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -13,7 +13,7 @@
         <div>
           <p class="eyebrow">Interactive furniture concept · 01</p>
           <h1>TV bench, reworked.</h1>
-          <p class="intro">Three bays, warm oak, and rounded bypass mesh doors that keep the centre visually light.</p>
+          <p class="intro">Three bays, warm oak, and four door studies—from bypass wire mesh to one-piece wooden panels.</p>
         </div>
         <div class="dimension-pills" aria-label="Main dimensions">
           <span>190 cm wide</span>
@@ -22,6 +22,41 @@
         </div>
       </header>
 
+      <section class="variant-panel" aria-label="Door visualisations">
+        <div class="variant-topline">
+          <div>
+            <p class="section-kicker">Door studies</p>
+            <h2>Choose a visualisation</h2>
+          </div>
+          <div class="direction-control" id="direction-control" hidden>
+            <span>Slide direction</span>
+            <div class="segmented-control" role="group" aria-label="Single panel slide direction">
+              <button type="button" data-direction="left">← Left</button>
+              <button type="button" data-direction="right" class="active">Right →</button>
+            </div>
+          </div>
+        </div>
+        <div class="variant-grid" role="group" aria-label="Door variant">
+          <button type="button" class="variant-button active" data-variant="dual-mesh">
+            <span>Dual wire mesh</span>
+            <small>Current bypass pair</small>
+          </button>
+          <button type="button" class="variant-button" data-variant="single-mesh">
+            <span>Single wire mesh</span>
+            <small>One left/right panel</small>
+          </button>
+          <button type="button" class="variant-button" data-variant="cnc-grille">
+            <span>CNC wood grille</span>
+            <small>One piece · eight slots</small>
+          </button>
+          <button type="button" class="variant-button" data-variant="hand-drilled">
+            <span>Hand-drilled wood</span>
+            <small>One piece · 60 mm holes</small>
+          </button>
+        </div>
+        <p class="variant-description" id="variant-description">Two 33 × 40 cm wire-mesh panels on bypass tracks.</p>
+      </section>
+
       <div class="workspace">
         <section class="viewer-panel" aria-label="Interactive 3D TV bench">
           <div class="canvas-wrap" id="canvas-wrap">
@@ -29,9 +64,9 @@
               id="bench-canvas"
               tabindex="0"
               role="img"
-              aria-label="Interactive 3D model of an oak TV bench with two rounded sliding mesh doors. Drag to rotate, scroll or pinch to zoom, and use the door slider to open and close the centre bay."
+              aria-label="Interactive 3D model of an oak TV bench with selectable sliding door concepts. Drag to rotate, scroll or pinch to zoom, and use the door slider to open and close the centre bay."
             >
-              An oak TV bench with an open PS5 bay, an open storage bay, and two rounded sliding mesh doors.
+              An oak TV bench with an open PS5 bay, an open storage bay, and selectable wire-mesh or wooden sliding panels.
             </canvas>
             <div class="viewer-badge">Drag to orbit · Scroll or pinch to zoom</div>
             <div class="zoom-controls" aria-label="Zoom controls">
@@ -46,7 +81,7 @@
             <div class="section-heading">
               <div>
                 <p class="section-kicker">Centre bay</p>
-                <h2>Mesh doors</h2>
+                <h2 id="door-heading">Mesh doors</h2>
               </div>
               <output id="door-value" for="door-range">35%</output>
             </div>
@@ -84,12 +119,12 @@
             </dl>
           </section>
 
-          <p class="construction-note"><strong>Before building:</strong> the surface-mounted tracks add depth. Confirm hardware clearances, ventilation, and final dimensions.</p>
+          <p class="construction-note"><strong>Before building:</strong> surface-mounted tracks add depth, and a single open panel covers the selected side bay. Wooden patterns are visual concepts only; verify structure, hardware, ventilation, and dimensions.</p>
         </aside>
       </div>
 
       <footer>
-        <span>Concept visualization, not a fabrication drawing.</span>
+        <span>Concept visualisations, not fabrication drawings.</span>
         <span>Keyboard: arrows orbit · + / − zoom · 0 reset</span>
       </footer>
     </main>

@@ -16,6 +16,9 @@ const doorRange = byId('door-range');
 const doorValue = byId('door-value');
 const toggleDoors = byId('toggle-doors');
 const autoRotateInput = byId('auto-rotate');
+const directionControl = byId('direction-control');
+const variantDescription = byId('variant-description');
+const doorHeading = byId('door-heading');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const degrees = (value) => value * (Math.PI / 180);
 const light = [-0.4, -0.7, 1];
@@ -26,6 +29,24 @@ const presets = {
   iso: { yaw: degrees(-32), pitch: degrees(24) },
   front: { yaw: 0, pitch: 0 },
   side: { yaw: degrees(-90), pitch: degrees(18) }
+};
+const variantInfo = {
+  'dual-mesh': {
+    single: false,
+    description: 'Two 33 × 40 cm wire-mesh panels on bypass tracks.'
+  },
+  'single-mesh': {
+    single: true,
+    description: 'One 64 × 40 cm wire-mesh panel. Opening it parks the panel over the selected side bay.'
+  },
+  'cnc-grille': {
+    single: true,
+    description: 'A one-piece wooden concept with eight rounded slots. This is a visualisation, not a CNC cutting file.'
+  },
+  'hand-drilled': {
+    single: true,
+    description: 'A one-piece wooden concept with fifteen 60 mm holes arranged for a hand-drilling study.'
+  }
 };
 const view = {
   yaw: presets.iso.yaw,
@@ -47,9 +68,10 @@ let autoRotate = false;
 let frameRequested = false;
 let lastFrame = performance.now();
 let pinchDistance = 0;
+let variant = 'dual-mesh';
+let direction = 'right';
 
-function tracePath(points) {
-  context.beginPath();
+function appendPath(points) {
   points.forEach((point, index) => {
     if (index === 0) context.moveTo(point.x, point.y);
     else context.lineTo(point.x, point.y);
@@ -57,10 +79,32 @@ function tracePath(points) {
   context.closePath();
 }
 
+function tracePath(points) {
+  context.beginPath();
+  appendPath(points);
+}
+
+function traceCompoundPath(outer, holes) {
+  context.beginPath();
+  appendPath(outer);
+  holes.forEach(appendPath);
+}
+
 function drawPolygon(points, fill, stroke = null, lineWidth = 1) {
   tracePath(points);
   context.fillStyle = fill;
   context.fill();
+  if (stroke) {
+    context.strokeStyle = stroke;
+    context.lineWidth = lineWidth;
+    context.stroke();
+  }
+}
+
+function drawCompoundPolygon(outer, holes, fill, stroke = null, lineWidth = 1) {
+  traceCompoundPath(outer, holes);
+  context.fillStyle = fill;
+  context.fill('evenodd');
   if (stroke) {
     context.strokeStyle = stroke;
     context.lineWidth = lineWidth;
@@ -114,7 +158,53 @@ function drawShadow() {
   drawPolygon(points, 'rgba(32, 28, 22, 0.14)');
 }
 
-function drawDoor(door) {
+function getCutoutPaths(door, y) {
+  return door.cutouts.map((cutout) => {
+    const shape = {
+      centerX: door.centerX + cutout.x,
+      y,
+      centerZ: door.centerZ + cutout.z,
+      radius: cutout.radius
+    };
+    const points = cutout.shape === 'circle'
+      ? circlePoints(shape, 24)
+      : roundedRectPoints({ ...shape, width: cutout.width, height: cutout.height }, 4);
+    return points.map((point) => projectPoint(point, view));
+  });
+}
+
+function drawHandle(door) {
+  const handleX = door.centerX + door.handleSide * (door.width / 2 - door.frame - 1.2);
+  const handleStart = projectPoint([handleX, door.y - 0.5, door.centerZ - 5], view);
+  const handleEnd = projectPoint([handleX, door.y - 0.5, door.centerZ + 5], view);
+  context.beginPath();
+  context.moveTo(handleStart.x, handleStart.y);
+  context.lineTo(handleEnd.x, handleEnd.y);
+  context.strokeStyle = '#c8c3b8';
+  context.lineWidth = 3;
+  context.lineCap = 'round';
+  context.stroke();
+}
+
+function drawPerforatedDoor(door) {
+  const outerFront = roundedRectPoints(door).map((point) => projectPoint(point, view));
+  const outerBack = roundedRectPoints({ ...door, y: door.y + door.depth })
+    .map((point) => projectPoint(point, view));
+  const frontHoles = getCutoutPaths(door, door.y - 0.02);
+  const backHoles = getCutoutPaths(door, door.y + door.depth);
+  drawCompoundPolygon(outerBack, backHoles, '#8a6742');
+  for (let index = 0; index < outerFront.length; index += 1) {
+    const next = (index + 1) % outerFront.length;
+    drawPolygon(
+      [outerBack[index], outerBack[next], outerFront[next], outerFront[index]],
+      '#96704a'
+    );
+  }
+  drawCompoundPolygon(outerFront, frontHoles, door.color, 'rgba(83, 55, 31, 0.65)', 0.8);
+  drawHandle(door);
+}
+
+function drawWireDoor(door) {
   const front = roundedRectPoints(door).map((point) => projectPoint(point, view));
   const back = roundedRectPoints({ ...door, y: door.y + door.depth })
     .map((point) => projectPoint(point, view));
@@ -165,16 +255,12 @@ function drawDoor(door) {
   context.lineWidth = 1;
   context.stroke();
 
-  const handleX = door.centerX + door.handleSide * (door.width / 2 - door.frame - 1.2);
-  const handleStart = projectPoint([handleX, door.y - 0.5, door.centerZ - 5], view);
-  const handleEnd = projectPoint([handleX, door.y - 0.5, door.centerZ + 5], view);
-  context.beginPath();
-  context.moveTo(handleStart.x, handleStart.y);
-  context.lineTo(handleEnd.x, handleEnd.y);
-  context.strokeStyle = '#c8c3b8';
-  context.lineWidth = 3;
-  context.lineCap = 'round';
-  context.stroke();
+  drawHandle(door);
+}
+
+function drawDoor(door) {
+  if (door.cutouts) drawPerforatedDoor(door);
+  else drawWireDoor(door);
 }
 
 function drawDisc(disc) {
@@ -206,7 +292,7 @@ function render() {
   context.fillRect(0, 0, view.width, view.height);
   context.lineJoin = 'round';
 
-  const model = buildModel(doorCurrent);
+  const model = buildModel(doorCurrent, { variant, direction });
   const backgroundItems = getBoxItems(model.background);
   backgroundItems.sort((a, b) => b.depth - a.depth);
   backgroundItems.forEach((item) => item.draw());
@@ -265,7 +351,7 @@ function updateViewScale() {
 
 function fitView() {
   if (!view.width || !view.height) return;
-  const { min, max } = buildModel(0).bounds;
+  const { min, max } = buildModel(0, { variant, direction }).bounds;
   const projected = [];
   for (const x of [min[0], max[0]]) {
     for (const y of [min[1], max[1]]) {
@@ -321,12 +407,50 @@ function setPreset(name) {
   requestRender();
 }
 
+function getVariantDescription() {
+  const info = variantInfo[variant];
+  return info.single
+    ? `${info.description} Slide direction: ${direction}.`
+    : info.description;
+}
+
+function updateVariantUi() {
+  const info = variantInfo[variant];
+  document.querySelectorAll('[data-variant]').forEach((button) => {
+    button.classList.toggle('active', button.dataset.variant === variant);
+  });
+  document.querySelectorAll('[data-direction]').forEach((button) => {
+    button.classList.toggle('active', button.dataset.direction === direction);
+  });
+  directionControl.hidden = !info.single;
+  variantDescription.textContent = getVariantDescription();
+  canvas.setAttribute('aria-label', `${getVariantDescription()} Drag to rotate, scroll or pinch to zoom.`);
+}
+
+function setVariant(nextVariant) {
+  if (!variantInfo[nextVariant]) return;
+  variant = nextVariant;
+  updateVariantUi();
+  updateDoorUi();
+  fitView();
+  requestRender();
+}
+
+function setDirection(nextDirection) {
+  if (!['left', 'right'].includes(nextDirection) || nextDirection === direction) return;
+  direction = nextDirection;
+  updateVariantUi();
+  setDoorTarget(0);
+}
+
 function updateDoorUi() {
   const percentage = Math.round(doorTarget * 100);
+  const single = variantInfo[variant].single;
   doorRange.value = String(percentage);
   doorValue.value = `${percentage}%`;
   doorValue.textContent = `${percentage}%`;
-  toggleDoors.textContent = doorTarget > 0.5 ? 'Close doors' : 'Open doors';
+  toggleDoors.textContent = `${doorTarget > 0.5 ? 'Close' : 'Open'} ${single ? 'door' : 'doors'}`;
+  doorHeading.textContent = single ? 'Door panel' : 'Mesh doors';
 }
 
 function setDoorTarget(value) {
@@ -361,6 +485,14 @@ autoRotateInput.addEventListener('change', (event) => {
 
 document.querySelectorAll('[data-view]').forEach((button) => {
   button.addEventListener('click', () => setPreset(button.dataset.view));
+});
+
+document.querySelectorAll('[data-variant]').forEach((button) => {
+  button.addEventListener('click', () => setVariant(button.dataset.variant));
+});
+
+document.querySelectorAll('[data-direction]').forEach((button) => {
+  button.addEventListener('click', () => setDirection(button.dataset.direction));
 });
 
 canvas.addEventListener('pointerdown', (event) => {
@@ -421,6 +553,7 @@ canvas.addEventListener('keydown', (event) => {
 });
 
 new ResizeObserver(resize).observe(canvasWrap);
+updateVariantUi();
 updateDoorUi();
 resize();
 setPreset('iso');
