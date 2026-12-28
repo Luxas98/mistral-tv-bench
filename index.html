@@ -3,14 +3,95 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Interactive 3D concept for a TV bench with sliding mesh doors." />
-    <title>Mistral TV Bench</title>
+    <meta name="description" content="Interactive 3D concept for an oak TV bench with rounded sliding mesh doors." />
+    <title>TV Bench — Interactive 3D Concept</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <main id="app">
-      <h1>TV bench viewer</h1>
-      <p>Interactive 3D concept coming soon.</p>
+    <main class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Interactive furniture concept · 01</p>
+          <h1>TV bench, reworked.</h1>
+          <p class="intro">Three bays, warm oak, and rounded bypass mesh doors that keep the centre visually light.</p>
+        </div>
+        <div class="dimension-pills" aria-label="Main dimensions">
+          <span>190 cm wide</span>
+          <span>40 cm carcass</span>
+          <span>50 cm high</span>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <section class="viewer-panel" aria-label="Interactive 3D TV bench">
+          <div class="canvas-wrap" id="canvas-wrap">
+            <canvas
+              id="bench-canvas"
+              tabindex="0"
+              role="img"
+              aria-label="Interactive 3D model of an oak TV bench with two rounded sliding mesh doors. Drag to rotate, scroll or pinch to zoom, and use the door slider to open and close the centre bay."
+            >
+              An oak TV bench with an open PS5 bay, an open storage bay, and two rounded sliding mesh doors.
+            </canvas>
+            <div class="viewer-badge">Drag to orbit · Scroll or pinch to zoom</div>
+            <div class="zoom-controls" aria-label="Zoom controls">
+              <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="controls-panel" aria-label="Viewer controls">
+          <section class="control-section">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">Centre bay</p>
+                <h2>Mesh doors</h2>
+              </div>
+              <output id="door-value" for="door-range">35%</output>
+            </div>
+            <label class="range-label" for="door-range">Door opening</label>
+            <input id="door-range" type="range" min="0" max="100" value="35" />
+            <div class="button-row">
+              <button type="button" id="toggle-doors" class="primary-button">Open doors</button>
+              <button type="button" id="reset-view" class="secondary-button">Reset view</button>
+            </div>
+          </section>
+
+          <section class="control-section">
+            <p class="section-kicker">Camera</p>
+            <h2>View angle</h2>
+            <div class="segmented-control" role="group" aria-label="Camera presets">
+              <button type="button" data-view="iso" class="active">Isometric</button>
+              <button type="button" data-view="front">Front</button>
+              <button type="button" data-view="side">Side</button>
+            </div>
+            <label class="switch-row" for="auto-rotate">
+              <span>Auto-rotate</span>
+              <input id="auto-rotate" type="checkbox" />
+            </label>
+          </section>
+
+          <section class="control-section specs-section">
+            <p class="section-kicker">Concept</p>
+            <h2>Dimensions</h2>
+            <dl class="spec-list">
+              <div><dt>Overall width</dt><dd>190 cm</dd></div>
+              <div><dt>Carcass depth</dt><dd>40 cm</dd></div>
+              <div><dt>Body + legs</dt><dd>42 + 8 cm</dd></div>
+              <div><dt>Board thickness</dt><dd>18 mm</dd></div>
+              <div><dt>Door corner radius</dt><dd>40 mm</dd></div>
+            </dl>
+          </section>
+
+          <p class="construction-note"><strong>Before building:</strong> the surface-mounted tracks add depth. Confirm hardware clearances, ventilation, and final dimensions.</p>
+        </aside>
+      </div>
+
+      <footer>
+        <span>Concept visualization, not a fabrication drawing.</span>
+        <span>Keyboard: arrows orbit · + / − zoom · 0 reset</span>
+      </footer>
     </main>
     <script type="module" src="app.js"></script>
   </body>
