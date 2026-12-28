@@ -269,7 +269,7 @@ function drawWireDoor(door) {
     y: door.y - 0.03,
     width: door.width - door.frame * 2,
     height: door.height - door.frame * 2,
-    radius: Math.max(0.8, door.radius - door.frame)
+    radius: Math.max(0, door.radius - door.frame)
   };
   const inner = roundedRectPoints(innerDoor).map((point) => projectPoint(point, view));
   tracePath(inner);

@@ -16,7 +16,7 @@ export function getDoorLayout(open) {
     centerZ: 29,
     width: 33,
     height: 40,
-    radius: 4,
+    radius: 0,
     frame: 2.6,
     depth: 1.4,
     color: '#29302c',
@@ -36,7 +36,7 @@ function getKerfPattern() {
     }
   }
   return {
-    opening: { x: 0, z: -1.5, width: 56, height: 29, radius: 2 },
+    opening: { x: 0, z: -1.5, width: 56, height: 29, radius: 0 },
     diamonds,
     strandWidth: 0.45
   };
@@ -64,7 +64,7 @@ export function getDoorPanels(open, variant = 'dual-mesh', direction = 'right') 
     centerZ: 29,
     width,
     height: 40,
-    radius: 4,
+    radius: 0,
     depth: 1.8,
     handleSide: direction === 'right' ? -1 : 1
   };

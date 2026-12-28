@@ -35,7 +35,7 @@ Open `http://127.0.0.1:8000` in a modern browser. No installation or build step 
 
 ## Concept assumptions
 
-The carcass uses the original 190 × 40 × 50 cm dimensions and 18 mm boards. Single panels travel 62.5 cm on a full-width surface-mounted track. The tracks add depth beyond the 40 cm carcass, and an open single panel covers the selected side bay. Final structure, hardware clearances, ventilation, joinery, pattern spacing, and construction dimensions must be verified before fabrication. Kerf-cut mesh is particularly sensitive to strand width, cut spacing, material direction, and repeated stretching.
+The carcass uses the original 190 × 40 × 50 cm dimensions and 18 mm boards. All door and frame outlines are square, and the bench and track remain straight and rectangular. Single panels travel 62.5 cm on a full-width surface-mounted track. The tracks add depth beyond the 40 cm carcass, and an open single panel covers the selected side bay. Final structure, hardware clearances, ventilation, joinery, pattern spacing, and construction dimensions must be verified before fabrication. Kerf-cut mesh is particularly sensitive to strand width, cut spacing, material direction, and repeated stretching.
 
 ## Checks
 
@@ -44,4 +44,4 @@ npm run check
 npm test
 ```
 
-The tests cover projection, box geometry, rounded outlines, door travel, track sizing, pattern boundaries, variant controls, and carcass dimensions. The viewer uses native Canvas, Pointer Events, and Resize Observer APIs with no runtime packages or external assets.
+The tests cover projection, box geometry, square and rounded outline geometry, door travel, track sizing, pattern boundaries, variant controls, and carcass dimensions. The viewer uses native Canvas, Pointer Events, and Resize Observer APIs with no runtime packages or external assets.

@@ -40,16 +40,23 @@ test('box geometry exposes six outward-facing sides', () => {
   assert.ok(faces.every((face) => face.vertices.length === 4));
 });
 
-test('rounded door outlines stay within their exact bounds', () => {
+test('square door outlines use four corners and stay within exact bounds', () => {
   const door = getDoorLayout(0).left;
   const points = roundedRectPoints(door);
-  assert.equal(points.length, 28);
+  assert.equal(door.radius, 0);
+  assert.equal(points.length, 4);
   const xs = points.map((point) => point[0]);
   const zs = points.map((point) => point[2]);
   closeTo(Math.min(...xs), door.centerX - door.width / 2);
   closeTo(Math.max(...xs), door.centerX + door.width / 2);
   closeTo(Math.min(...zs), door.centerZ - door.height / 2);
   closeTo(Math.max(...zs), door.centerZ + door.height / 2);
+});
+
+test('rounded rectangle geometry remains supported', () => {
+  const door = { ...getDoorLayout(0).left, radius: 4 };
+  const points = roundedRectPoints(door);
+  assert.equal(points.length, 28);
 });
 
 test('circle outlines have finite coordinates and the requested radius', () => {
@@ -68,7 +75,7 @@ test('bypass doors travel outwards and clamp at both endpoints', () => {
   closeTo(open.right.centerX, 46);
   assert.deepEqual(getDoorLayout(-2), closed);
   assert.deepEqual(getDoorLayout(2), open);
-  assert.equal(open.left.radius, 4);
+  assert.equal(open.left.radius, 0);
   assert.equal(open.right.width, 33);
 });
 

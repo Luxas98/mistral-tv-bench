@@ -64,11 +64,19 @@ export function getBoxFaces(box) {
 }
 
 export function roundedRectPoints(door, segments = 6) {
-  const radius = Math.min(door.radius, door.width / 2, door.height / 2);
+  const radius = Math.max(0, Math.min(door.radius, door.width / 2, door.height / 2));
   const left = door.centerX - door.width / 2;
   const right = door.centerX + door.width / 2;
   const bottom = door.centerZ - door.height / 2;
   const top = door.centerZ + door.height / 2;
+  if (radius === 0) {
+    return [
+      [right, door.y, top],
+      [left, door.y, top],
+      [left, door.y, bottom],
+      [right, door.y, bottom]
+    ];
+  }
   const corners = [
     { x: right - radius, z: top - radius, start: 0 },
     { x: left + radius, z: top - radius, start: 90 },
