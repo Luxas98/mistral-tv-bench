@@ -1,0 +1,118 @@
+import { clamp } from './geometry.js';
+
+export const DIMENSIONS = Object.freeze({
+  width: 190,
+  depth: 40,
+  height: 50,
+  bodyHeight: 42,
+  legHeight: 8,
+  boardThickness: 1.8
+});
+
+export function getDoorLayout(open) {
+  const amount = clamp(open, 0, 1);
+  const travel = 31 * amount;
+  const shared = {
+    centerZ: 29,
+    width: 33,
+    height: 40,
+    radius: 4,
+    frame: 2.6,
+    depth: 1.4,
+    color: '#29302c',
+    meshSpacing: 2
+  };
+  return {
+    left: { ...shared, name: 'left-door', centerX: -15 - travel, y: -2, handleSide: 1 },
+    right: { ...shared, name: 'right-door', centerX: 15 + travel, y: -3.6, handleSide: -1 }
+  };
+}
+
+export function buildModel(open) {
+  const background = [];
+  const boxes = [];
+  const discs = [];
+  const lines = [];
+  const addBox = (name, center, size, color, isBackground = false) => {
+    const box = { name, center, size, color };
+    (isBackground ? background : boxes).push(box);
+  };
+
+  addBox('floor', [0, 10, -0.3], [280, 180, 0.6], '#d8d2c8', true);
+  addBox('wall', [0, 45, 65], [260, 1, 130], '#e8e4dc', true);
+
+  addBox('top', [0, 20, 49.1], [190, 40, 1.8], '#d8ba88');
+  addBox('bottom', [0, 20, 8.9], [190, 40, 1.8], '#cda976');
+
+  for (const [name, x] of [
+    ['left-side', -94.1],
+    ['left-divider', -31.4],
+    ['right-divider', 31.4],
+    ['right-side', 94.1]
+  ]) {
+    addBox(name, [x, 20, 29], [1.8, 40, 38.4], '#c7a374');
+  }
+
+  for (const [name, x, width] of [
+    ['left-back', -62.75, 60.9],
+    ['middle-back', 0, 61],
+    ['right-back', 62.75, 60.9]
+  ]) {
+    addBox(name, [x, 38.65, 29], [width, 0.7, 38.2], '#806447');
+  }
+
+  addBox('ps5-shelf', [-62.75, 20.2, 25.5], [60.9, 36.4, 1.8], '#d8ba88');
+  addBox('right-shelf', [62.75, 20.2, 22.5], [60.9, 36.4, 1.8], '#d8ba88');
+
+  for (const x of [-82, 82]) {
+    for (const y of [6, 34]) {
+      addBox('leg', [x, y, 4], [4, 4, 8], '#795c3e');
+      addBox('leg-plate', [x, y, 8.15], [8, 8, 0.3], '#343a36');
+    }
+  }
+
+  addBox('tv-mount', [0, 43.4, 92], [30, 2, 20], '#303633');
+  addBox('tv-frame', [0, 42, 92], [126, 3, 70], '#111715');
+  addBox('tv-screen', [0, 40.4, 92], [119, 0.6, 63], '#18303a');
+
+  addBox('ps5-bottom', [-62.75, 18.5, 27], [39, 26, 1.2], '#ecece7');
+  addBox('ps5-core', [-62.75, 18.5, 31.5], [37.5, 24.5, 7.8], '#343a3d');
+  addBox('ps5-top', [-62.75, 18.5, 36], [39, 26, 1.2], '#f5f4ef');
+  addBox('ps5-light', [-62.75, 5.35, 31.5], [20, 0.3, 0.5], '#8dd8ef');
+
+  addBox('basket', [62.75, 20, 29.4], [28, 24, 12], '#9b7b53');
+  addBox('basket-inner', [62.75, 20, 35.5], [25, 21, 0.5], '#6f5738');
+
+  addBox('power-strip', [0, 35.5, 14], [26, 4, 4], '#e7e5dd');
+  for (const x of [-8, -3, 3, 8]) {
+    addBox('power-socket', [x, 33.35, 14], [2.5, 0.3, 2], '#4a4f4c');
+  }
+
+  for (const y of [-2, -3.6]) {
+    addBox('top-track', [0, y, 49.4], [130, 0.8, 0.8], '#303633');
+    addBox('bottom-track', [0, y, 8.6], [130, 0.8, 0.6], '#303633');
+  }
+
+  for (const [x, z] of [[-62.75, 43], [0, 43], [62.75, 43], [62.75, 15]]) {
+    discs.push({ centerX: x, y: 38.25, centerZ: z, radius: 3.2, color: '#b8b2a8' });
+    discs.push({ centerX: x, y: 38.15, centerZ: z, radius: 2.5, color: '#252b27' });
+  }
+
+  for (const x of [-62.75, 0, 62.75]) {
+    lines.push({
+      points: [[x, 38.1, 43], [x, 41.5, 50], [x, 41.5, 56], [x, 40.1, 58]],
+      color: '#5b5f5a',
+      width: 1.4
+    });
+  }
+
+  const doorLayout = getDoorLayout(open);
+  return {
+    background,
+    boxes,
+    doors: [doorLayout.left, doorLayout.right],
+    discs,
+    lines,
+    bounds: { min: [-105, -8, 0], max: [105, 46, 128] }
+  };
+}
