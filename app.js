@@ -31,21 +31,8 @@ const presets = {
   side: { yaw: degrees(-90), pitch: degrees(18) }
 };
 const variantInfo = {
-  'dual-mesh': {
-    single: false,
-    description: 'Two 33 × 40 cm wire-mesh panels on bypass tracks.'
-  },
-  'single-mesh': {
-    single: true,
-    description: 'One 64 × 40 cm wire-mesh panel. Opening it parks the panel over the selected side bay.'
-  },
   'kerf-mesh': {
-    single: true,
-    description: 'An expanded kerf-cut wood lattice with fine diamond strands and a solid one-piece border. Strength and stretch require a physical prototype.'
-  },
-  'hand-drilled': {
-    single: true,
-    description: 'A one-piece wooden concept with fifteen 60 mm holes arranged for a hand-drilling study.'
+    description: 'A dense expanded kerf-cut lattice with 42 smaller diamond cells and 8 mm wooden strands. Strength and stretch require a physical prototype.'
   }
 };
 const view = {
@@ -68,7 +55,7 @@ let autoRotate = false;
 let frameRequested = false;
 let lastFrame = performance.now();
 let pinchDistance = 0;
-let variant = 'dual-mesh';
+const variant = 'kerf-mesh';
 let direction = 'right';
 
 function appendPath(points) {
@@ -458,32 +445,16 @@ function setPreset(name) {
 }
 
 function getVariantDescription() {
-  const info = variantInfo[variant];
-  return info.single
-    ? `${info.description} Slide direction: ${direction}.`
-    : info.description;
+  return `${variantInfo[variant].description} Slide direction: ${direction}.`;
 }
 
 function updateVariantUi() {
-  const info = variantInfo[variant];
-  document.querySelectorAll('[data-variant]').forEach((button) => {
-    button.classList.toggle('active', button.dataset.variant === variant);
-  });
   document.querySelectorAll('[data-direction]').forEach((button) => {
     button.classList.toggle('active', button.dataset.direction === direction);
   });
-  directionControl.hidden = !info.single;
+  directionControl.hidden = false;
   variantDescription.textContent = getVariantDescription();
   canvas.setAttribute('aria-label', `${getVariantDescription()} Drag to rotate, scroll or pinch to zoom.`);
-}
-
-function setVariant(nextVariant) {
-  if (!variantInfo[nextVariant]) return;
-  variant = nextVariant;
-  updateVariantUi();
-  updateDoorUi();
-  fitView();
-  requestRender();
 }
 
 function setDirection(nextDirection) {
@@ -495,12 +466,11 @@ function setDirection(nextDirection) {
 
 function updateDoorUi() {
   const percentage = Math.round(doorTarget * 100);
-  const single = variantInfo[variant].single;
   doorRange.value = String(percentage);
   doorValue.value = `${percentage}%`;
   doorValue.textContent = `${percentage}%`;
-  toggleDoors.textContent = `${doorTarget > 0.5 ? 'Close' : 'Open'} ${single ? 'door' : 'doors'}`;
-  doorHeading.textContent = single ? 'Door panel' : 'Mesh doors';
+  toggleDoors.textContent = `${doorTarget > 0.5 ? 'Close' : 'Open'} door`;
+  doorHeading.textContent = 'Kerf-cut door';
 }
 
 function setDoorTarget(value) {
@@ -535,10 +505,6 @@ autoRotateInput.addEventListener('change', (event) => {
 
 document.querySelectorAll('[data-view]').forEach((button) => {
   button.addEventListener('click', () => setPreset(button.dataset.view));
-});
-
-document.querySelectorAll('[data-variant]').forEach((button) => {
-  button.addEventListener('click', () => setVariant(button.dataset.variant));
 });
 
 document.querySelectorAll('[data-direction]').forEach((button) => {

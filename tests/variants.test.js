@@ -52,11 +52,11 @@ test('single-panel variants use one full-width track instead of bypass tracks', 
 test('wooden variants contain the intended one-piece patterns', () => {
   const kerf = getDoorPanels(0, 'kerf-mesh')[0];
   const hand = getDoorPanels(0, 'hand-drilled')[0];
-  assert.equal(kerf.kerf.diamonds.length, 30);
-  assert.equal(kerf.kerf.strandWidth, 0.45);
+  assert.equal(kerf.kerf.diamonds.length, 42);
+  assert.equal(kerf.kerf.strandWidth, 0.8);
   assert.equal(kerf.cutouts, undefined);
   assert.ok(kerf.kerf.diamonds.every((diamond) => (
-    diamond.rx === 4.5 && diamond.rz === 2.5
+    diamond.rx === 3.5 && diamond.rz === 2
   )));
   assert.equal(hand.cutouts.length, 15);
   assert.ok(hand.cutouts.every((cutout) => cutout.shape === 'circle' && cutout.radius === 3));

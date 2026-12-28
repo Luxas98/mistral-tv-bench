@@ -13,9 +13,11 @@ test('every element referenced by the app exists in the page', () => {
   }
 });
 
-test('all visualisation and direction controls are present', () => {
-  for (const variant of ['dual-mesh', 'single-mesh', 'kerf-mesh', 'hand-drilled']) {
-    assert.match(html, new RegExp(`data-variant=["']${variant}["']`));
+test('the page keeps only the kerf visualisation and direction controls', () => {
+  assert.match(html, /Kerf-cut wood mesh/);
+  assert.doesNotMatch(html, /data-variant=/);
+  for (const label of ['Dual wire mesh', 'Single wire mesh', 'Hand-drilled wood']) {
+    assert.doesNotMatch(html, new RegExp(label));
   }
   for (const direction of ['left', 'right']) {
     assert.match(html, new RegExp(`data-direction=["']${direction}["']`));
