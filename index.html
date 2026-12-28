@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Compare interactive 3D TV bench concepts with wire mesh, an expanded kerf-cut wooden lattice, and a hand-drilled wooden panel." />
+    <meta name="description" content="Interactive 3D TV bench concept with a dense, one-piece kerf-cut wooden lattice and left/right sliding panel." />
     <title>TV Bench — Interactive 3D Concept</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -13,7 +13,7 @@
         <div>
           <p class="eyebrow">Interactive furniture concept · 01</p>
           <h1>TV bench, reworked.</h1>
-          <p class="intro">Three bays, warm oak, and four door studies—from bypass wire mesh to one-piece wooden panels.</p>
+          <p class="intro">Three bays, warm oak, and one dense kerf-cut wooden lattice with thicker strands and less open space.</p>
         </div>
         <div class="dimension-pills" aria-label="Main dimensions">
           <span>190 cm wide</span>
@@ -22,13 +22,13 @@
         </div>
       </header>
 
-      <section class="variant-panel" aria-label="Door visualisations">
+      <section class="variant-panel" aria-label="Kerf-cut door visualisation">
         <div class="variant-topline">
           <div>
-            <p class="section-kicker">Door studies</p>
-            <h2>Choose a visualisation</h2>
+            <p class="section-kicker">Door study</p>
+            <h2>Kerf-cut wood mesh</h2>
           </div>
-          <div class="direction-control" id="direction-control" hidden>
+          <div class="direction-control" id="direction-control">
             <span>Slide direction</span>
             <div class="segmented-control" role="group" aria-label="Single panel slide direction">
               <button type="button" data-direction="left">← Left</button>
@@ -36,25 +36,7 @@
             </div>
           </div>
         </div>
-        <div class="variant-grid" role="group" aria-label="Door variant">
-          <button type="button" class="variant-button active" data-variant="dual-mesh">
-            <span>Dual wire mesh</span>
-            <small>Current bypass pair</small>
-          </button>
-          <button type="button" class="variant-button" data-variant="single-mesh">
-            <span>Single wire mesh</span>
-            <small>One left/right panel</small>
-          </button>
-          <button type="button" class="variant-button" data-variant="kerf-mesh">
-            <span>Kerf-cut wood mesh</span>
-            <small>One piece · expandable lattice</small>
-          </button>
-          <button type="button" class="variant-button" data-variant="hand-drilled">
-            <span>Hand-drilled wood</span>
-            <small>One piece · 60 mm holes</small>
-          </button>
-        </div>
-        <p class="variant-description" id="variant-description">Two 33 × 40 cm wire-mesh panels on bypass tracks.</p>
+        <p class="variant-description" id="variant-description">42 smaller diamond cells · 8 mm wooden strands · solid one-piece border.</p>
       </section>
 
       <div class="workspace">
@@ -64,9 +46,9 @@
               id="bench-canvas"
               tabindex="0"
               role="img"
-              aria-label="Interactive 3D model of an oak TV bench with selectable sliding door concepts. Drag to rotate, scroll or pinch to zoom, and use the door slider to open and close the centre bay."
+              aria-label="Interactive 3D model of an oak TV bench with a dense kerf-cut wooden sliding panel. Drag to rotate, scroll or pinch to zoom, and use the door slider to open and close the centre bay."
             >
-              An oak TV bench with an open PS5 bay, an open storage bay, and selectable wire-mesh or wooden sliding panels.
+              An oak TV bench with an open PS5 bay, an open storage bay, and one dense kerf-cut wooden sliding panel.
             </canvas>
             <div class="viewer-badge">Drag to orbit · Scroll or pinch to zoom</div>
             <div class="zoom-controls" aria-label="Zoom controls">
@@ -81,14 +63,14 @@
             <div class="section-heading">
               <div>
                 <p class="section-kicker">Centre bay</p>
-                <h2 id="door-heading">Mesh doors</h2>
+                <h2 id="door-heading">Kerf-cut door</h2>
               </div>
               <output id="door-value" for="door-range">35%</output>
             </div>
             <label class="range-label" for="door-range">Door opening</label>
             <input id="door-range" type="range" min="0" max="100" value="35" />
             <div class="button-row">
-              <button type="button" id="toggle-doors" class="primary-button">Open doors</button>
+              <button type="button" id="toggle-doors" class="primary-button">Open door</button>
               <button type="button" id="reset-view" class="secondary-button">Reset view</button>
             </div>
           </section>
