@@ -83,6 +83,16 @@ test('kerf diamonds stay inside the expanded lattice opening', () => {
   }
 });
 
+test('all door variants use square outer corners', () => {
+  for (const variant of ['dual-mesh', 'single-mesh', 'kerf-mesh', 'hand-drilled']) {
+    for (const panel of getDoorPanels(0, variant)) {
+      assert.equal(panel.radius, 0);
+    }
+  }
+  const kerf = getDoorPanels(0, 'kerf-mesh')[0];
+  assert.equal(kerf.kerf.opening.radius, 0);
+});
+
 test('door variants leave the carcass unchanged', () => {
   const withoutTracks = (model) => model.boxes.filter((box) => !box.name.endsWith('-track'));
   const expected = withoutTracks(buildModel(0));
