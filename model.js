@@ -28,7 +28,63 @@ export function getDoorLayout(open) {
   };
 }
 
-export function buildModel(open) {
+export function getDoorPanels(open, variant = 'dual-mesh', direction = 'right') {
+  if (variant === 'dual-mesh') {
+    const layout = getDoorLayout(open);
+    return [layout.left, layout.right];
+  }
+  if (!['single-mesh', 'cnc-grille', 'hand-drilled'].includes(variant)) {
+    throw new RangeError(`Unknown door variant: ${variant}`);
+  }
+  if (!['left', 'right'].includes(direction)) {
+    throw new RangeError(`Unknown slide direction: ${direction}`);
+  }
+  const amount = clamp(open, 0, 1);
+  const width = 64;
+  const travel = 30.5 + width / 2;
+  const sign = direction === 'right' ? 1 : -1;
+  const shared = {
+    name: `${variant}-door`,
+    centerX: sign * travel * amount,
+    y: -2.4,
+    centerZ: 29,
+    width,
+    height: 40,
+    radius: 4,
+    depth: 1.8,
+    handleSide: direction === 'right' ? -1 : 1
+  };
+  if (variant === 'single-mesh') {
+    return [{
+      ...shared,
+      frame: 2.6,
+      color: '#29302c',
+      meshSpacing: 2
+    }];
+  }
+  const cutouts = [];
+  if (variant === 'cnc-grille') {
+    for (const x of [-18, -6, 6, 18]) {
+      for (const z of [-9.5, 6.5]) {
+        cutouts.push({ shape: 'roundedRect', x, z, width: 8, height: 11, radius: 3.5 });
+      }
+    }
+  } else {
+    for (const x of [-20, -10, 0, 10, 20]) {
+      for (const z of [-12, -2, 8]) {
+        cutouts.push({ shape: 'circle', x, z, radius: 3 });
+      }
+    }
+  }
+  return [{
+    ...shared,
+    frame: 4,
+    color: '#d2a56d',
+    cutouts
+  }];
+}
+
+export function buildModel(open, { variant = 'dual-mesh', direction = 'right' } = {}) {
   const background = [];
   const boxes = [];
   const discs = [];
@@ -88,9 +144,11 @@ export function buildModel(open) {
     addBox('power-socket', [x, 33.35, 14], [2.5, 0.3, 2], '#4a4f4c');
   }
 
-  for (const y of [-2, -3.6]) {
-    addBox('top-track', [0, y, 49.4], [130, 0.8, 0.8], '#303633');
-    addBox('bottom-track', [0, y, 8.6], [130, 0.8, 0.6], '#303633');
+  const singlePanel = variant !== 'dual-mesh';
+  for (const y of singlePanel ? [-2.4] : [-2, -3.6]) {
+    const trackLength = singlePanel ? 190 : 130;
+    addBox('top-track', [0, y, 49.4], [trackLength, 0.8, 0.8], '#303633');
+    addBox('bottom-track', [0, y, 8.6], [trackLength, 0.8, 0.6], '#303633');
   }
 
   for (const [x, z] of [[-62.75, 43], [0, 43], [62.75, 43], [62.75, 15]]) {
@@ -106,13 +164,14 @@ export function buildModel(open) {
     });
   }
 
-  const doorLayout = getDoorLayout(open);
   return {
     background,
     boxes,
-    doors: [doorLayout.left, doorLayout.right],
+    doors: getDoorPanels(open, variant, direction),
     discs,
     lines,
+    variant,
+    direction,
     bounds: { min: [-105, -8, 0], max: [105, 46, 128] }
   };
 }

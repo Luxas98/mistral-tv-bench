@@ -1,6 +1,19 @@
 # Mistral TV Bench
 
-A dependency-free interactive 3D concept viewer for a 190 × 40 × 50 cm TV bench. The model includes an open PS5 bay, an open storage bay, a recessed back, short removable legs, a wall-mounted TV, and two rounded bypass mesh doors.
+A dependency-free interactive 3D concept viewer for a 190 × 40 × 50 cm TV bench. The model includes an open PS5 bay, an open storage bay, a recessed back, short removable legs, a wall-mounted TV, and four selectable door studies.
+
+## Live page
+
+[Open the interactive TV bench viewer](https://luxas98.github.io/mistral-tv-bench/).
+
+## Door visualisations
+
+- **Dual wire mesh:** the original pair of 33 × 40 cm bypass panels.
+- **Single wire mesh:** one 64 × 40 cm panel that slides left or right and parks over the selected side bay.
+- **CNC wood grille:** a one-piece wooden concept with eight rounded slots.
+- **Hand-drilled wood:** a one-piece wooden concept with fifteen 60 mm holes.
+
+The wooden patterns are illustrative only, not fabrication-ready cutting files.
 
 ## Run locally
 
@@ -12,15 +25,17 @@ Open `http://127.0.0.1:8000` in a modern browser. No installation or build step 
 
 ## Controls
 
+- Choose a door visualisation above the 3D view.
+- For single-panel variants, choose left or right slide direction; the panel closes before changing direction.
 - Drag to orbit; scroll or pinch to zoom.
-- Use the door slider or **Open doors** button to animate the bypass panels.
+- Use the door slider or **Open door(s)** button to animate the panels.
 - Choose isometric, front, or side camera presets.
 - Enable auto-rotate or reset the camera at any time.
 - With the canvas focused, use arrow keys to orbit, `+` / `-` to zoom, and `0` to reset.
 
 ## Concept assumptions
 
-The carcass uses the original 190 × 40 × 50 cm dimensions and 18 mm boards. The two 33 × 40 cm door concepts have 40 mm corner radii and travel 31 cm outwards on surface-mounted bypass tracks. The tracks add depth beyond the 40 cm carcass; final hardware clearances, ventilation, joinery, and construction dimensions must be verified before fabrication.
+The carcass uses the original 190 × 40 × 50 cm dimensions and 18 mm boards. Single panels travel 62.5 cm on a full-width surface-mounted track. The tracks add depth beyond the 40 cm carcass, and an open single panel covers the selected side bay. Final structure, hardware clearances, ventilation, joinery, pattern spacing, and construction dimensions must be verified before fabrication.
 
 ## Checks
 
@@ -29,4 +44,4 @@ npm run check
 npm test
 ```
 
-The tests cover projection, box geometry, rounded outlines, door travel, and carcass dimensions. The viewer uses native Canvas, Pointer Events, and Resize Observer APIs with no runtime packages or external assets.
+The tests cover projection, box geometry, rounded outlines, door travel, track sizing, pattern boundaries, variant controls, and carcass dimensions. The viewer uses native Canvas, Pointer Events, and Resize Observer APIs with no runtime packages or external assets.

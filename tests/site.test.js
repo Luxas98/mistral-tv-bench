@@ -13,6 +13,15 @@ test('every element referenced by the app exists in the page', () => {
   }
 });
 
+test('all visualisation and direction controls are present', () => {
+  for (const variant of ['dual-mesh', 'single-mesh', 'cnc-grille', 'hand-drilled']) {
+    assert.match(html, new RegExp(`data-variant=["']${variant}["']`));
+  }
+  for (const direction of ['left', 'right']) {
+    assert.match(html, new RegExp(`data-direction=["']${direction}["']`));
+  }
+});
+
 test('the page only references existing local assets', () => {
   const sources = [...html.matchAll(/(?:src|href)=["']([^"']+)["']/g)]
     .map((match) => match[1])
