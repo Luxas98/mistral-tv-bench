@@ -1,6 +1,6 @@
 # Mistral TV Bench
 
-A dependency-free interactive 3D concept viewer for a 190 × 40 × 50 cm TV bench. The model includes an open PS5 bay, an open storage bay, a recessed back, short removable legs, a wall-mounted TV, and one dense kerf-cut wooden sliding door. The same page also includes a responsive SVG plan for a 6.0 × 2.5 m workshop and office room.
+A dependency-free interactive 3D concept viewer for a 190 × 40 × 50 cm TV bench. The model includes an open PS5 bay, an open storage bay, a recessed back, short removable legs, a wall-mounted TV, and one dense kerf-cut wooden sliding door. The same page also includes a responsive SVG plan for a 5.0 × 2.5 m workshop and office room.
 
 ## Live page
 
@@ -14,7 +14,7 @@ This is illustrative only, not a fabrication-ready cutting file. Strength, stabi
 
 ## Room plan
 
-The page includes a scalable room plan with north at the top. The 6.0 m east–west × 2.5 m north–south room has its entrance near the south-west corner and a 50 cm-deep built-in wardrobe on the west wall immediately left of the door when entering. The layout keeps the centre flexible, places a 200 × 65 cm workbench on the north wall, provides a mobile desk/cart and an east-end bicycle zone, and marks a temporary 260 × 150 cm TV-bench assembly clearance.
+The page includes a scalable room plan with north at the top. The measured 5.0 m east–west × 2.5 m north–south room has its entrance near the south-west corner and a 50 cm-deep built-in wardrobe on the west wall immediately left of the door when entering. The layout keeps the centre flexible, places a 150 × 65 cm workbench on the north wall, provides a mobile desk/cart and an east-end bicycle zone, and marks a temporary 260 × 150 cm TV-bench assembly clearance.
 
 This is a concept layout, not a measured survey. Adjust it for the actual door swing, windows, radiators, electrical outlets, and other fixed fixtures. Small screens can scroll the plan horizontally.
 
