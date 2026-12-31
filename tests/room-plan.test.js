@@ -15,26 +15,27 @@ test('the room plan has an accessible SVG and scroll region', () => {
   assert.match(html, /class="room-plan-scroll" tabindex="0" role="region"/);
 });
 
-test('the room plan uses the stated dimensions and entrance orientation', () => {
+test('the room plan uses the measured dimensions and entrance orientation', () => {
   for (const label of [
-    'Room plan · 6.0 × 2.5 m',
-    '6.0 m',
+    'Room plan · 5.0 × 2.5 m',
+    '5.0 m',
     '2.5 m',
     'near south-west corner',
     'west wall immediately left of the door when entering'
   ]) {
     assert.ok(html.includes(label), `Missing label: ${label}`);
   }
-  assert.match(svg, /<rect x="110" y="80" width="540" height="225"/);
-  assert.match(svg, /M110 305H155M236 305H650/);
+  assert.doesNotMatch(html, /Room plan · 6\.0 × 2\.5 m/);
+  assert.match(svg, /<rect x="155" y="80" width="450" height="225"/);
+  assert.match(svg, /M155 305H200M281 305H605/);
   assert.match(svg, />N<\/text>/);
 });
 
 test('the wardrobe and work zones use the same scale as the room', () => {
-  assert.match(svg, /<rect x="110" y="197" width="45" height="108"/);
-  assert.match(svg, /<rect x="200" y="80" width="180" height="58.5"/);
-  assert.match(svg, /<rect x="245" y="150" width="234" height="135"/);
-  for (const label of ['Wardrobe', '200 × 65 cm', 'clear 260 × 150 cm']) {
+  assert.match(svg, /<rect x="155" y="197" width="45" height="108"/);
+  assert.match(svg, /<rect x="245" y="80" width="135" height="58.5"/);
+  assert.match(svg, /<rect x="290" y="150" width="234" height="135"/);
+  for (const label of ['Wardrobe', '150 × 65 cm', 'clear 260 × 150 cm']) {
     assert.ok(svg.includes(label), `Missing label: ${label}`);
   }
   assert.ok(html.includes('50 cm-deep wardrobe') || html.includes('fifty centimetre deep wardrobe'));
