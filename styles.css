@@ -432,6 +432,134 @@ input[type="range"] {
   line-height: 1.55;
 }
 
+.room-plan {
+  margin-top: 18px;
+  padding: 22px;
+  border: 1px solid rgba(29, 41, 35, 0.09);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow: 0 18px 50px rgba(48, 42, 32, 0.07);
+}
+
+.room-plan-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.room-plan-header h2,
+.room-plan-header .section-kicker {
+  margin-bottom: 0;
+}
+
+.room-plan-badge {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.room-plan-intro {
+  max-width: 850px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.room-plan-scroll {
+  margin-top: 10px;
+  overflow-x: auto;
+  border-radius: 12px;
+}
+
+.room-plan-scroll:focus-visible {
+  outline: 3px solid rgba(185, 98, 69, 0.42);
+  outline-offset: 3px;
+}
+
+.room-plan-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.plan-label {
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.plan-small {
+  fill: var(--muted);
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+.plan-dim {
+  fill: #566059;
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.room-plan-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.room-plan-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  font-style: normal;
+}
+
+.legend-fixed {
+  border: 1px solid #795c3e;
+  background: #d8ba88;
+}
+
+.legend-mobile {
+  border: 1px dashed #7a817b;
+  background: #e8e4dc;
+}
+
+.legend-assembly {
+  border: 1px dashed #5b7f95;
+  background: rgba(91, 127, 149, 0.12);
+}
+
+.legend-storage {
+  border: 1px solid #c7a374;
+  background: repeating-linear-gradient(135deg, #faf8f3, #faf8f3 3px, #d8ba88 3px, #d8ba88 4px);
+}
+
+.room-plan-note {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f2e8df;
+  color: #795443;
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
 footer {
   display: flex;
   justify-content: space-between;
@@ -484,6 +612,24 @@ footer {
 @media (max-width: 680px) {
   .page-shell {
     padding-top: 26px;
+  }
+
+  .room-plan {
+    padding: 14px;
+  }
+
+  .room-plan-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .room-plan-badge {
+    white-space: normal;
+  }
+
+  .room-plan-svg {
+    min-width: 640px;
   }
 
   .variant-topline,
