@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Interactive 3D TV bench concept with a dense, one-piece kerf-cut wooden lattice and left/right sliding panel." />
+    <meta name="description" content="Interactive 3D TV bench and kerf-cut door concept with a responsive 6 by 2.5 metre workshop room plan." />
     <title>TV Bench — Interactive 3D Concept</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -104,6 +104,85 @@
           <p class="construction-note"><strong>Before building:</strong> surface-mounted tracks add depth, and a single open panel covers the selected side bay. All patterns are visual concepts; kerf mesh especially needs a physical strength and stretch prototype.</p>
         </aside>
       </div>
+
+      <section class="room-plan" id="room-plan" aria-labelledby="room-plan-heading">
+        <div class="room-plan-header">
+          <div>
+            <p class="section-kicker">Workspace layout</p>
+            <h2 id="room-plan-heading">Room plan · 6.0 × 2.5 m</h2>
+          </div>
+          <span class="room-plan-badge">North at top · concept only</span>
+        </div>
+        <p class="room-plan-intro">Entrance near the south-west corner, with the built-in wardrobe on the west wall immediately left of the door when entering. The centre stays flexible for friends, bicycle work, or TV-bench assembly.</p>
+        <div class="room-plan-scroll" tabindex="0" role="region" aria-label="Scrollable room floor plan">
+          <svg class="room-plan-svg" viewBox="0 0 760 390" role="img" aria-labelledby="room-plan-svg-title room-plan-svg-desc">
+            <title id="room-plan-svg-title">Workshop and office room plan</title>
+            <desc id="room-plan-svg-desc">A six metre by two and a half metre room with north at the top. The entrance is near the south-west corner. A fifty centimetre deep wardrobe sits on the west wall beside the door. A workbench sits on the north wall, a mobile desk and cart occupy the centre, and a bicycle repair zone sits at the east end. A dashed central rectangle marks a temporary clear area for TV-bench assembly.</desc>
+            <defs>
+              <pattern id="wardrobe-hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+                <path d="M0 8L8 0" stroke="#c7a374" stroke-width="1" />
+              </pattern>
+              <marker id="dimension-arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse">
+                <path d="M0 0L8 4L0 8Z" fill="#7a817b" />
+              </marker>
+            </defs>
+
+            <rect x="110" y="80" width="540" height="225" fill="#faf8f3" />
+
+            <rect x="200" y="80" width="180" height="58.5" rx="2" fill="#d8ba88" stroke="#795c3e" stroke-width="2" />
+            <text x="290" y="104" class="plan-label">Workbench</text>
+            <text x="290" y="122" class="plan-small">200 × 65 cm</text>
+
+            <rect x="110" y="197" width="45" height="108" fill="url(#wardrobe-hatch)" stroke="#795c3e" stroke-width="2" />
+            <text x="133" y="251" class="plan-small" transform="rotate(-90 133 251)">Wardrobe</text>
+
+            <rect x="500" y="100" width="130" height="170" rx="8" fill="#e8eee9" stroke="#6f8f7d" stroke-width="2" stroke-dasharray="6 5" />
+            <text x="565" y="126" class="plan-label">Bike repair</text>
+            <text x="565" y="144" class="plan-small">keep clear</text>
+            <path d="M555 170V240M555 240L535 272M555 240L575 272M555 180H590" fill="none" stroke="#56705f" stroke-width="4" stroke-linecap="round" />
+            <rect x="584" y="169" width="28" height="14" rx="3" fill="#56705f" />
+            <rect x="605" y="100" width="45" height="170" fill="#d8d2c8" stroke="#7a817b" stroke-width="2" />
+            <text x="628" y="185" class="plan-small" transform="rotate(-90 628 185)">Vertical storage</text>
+
+            <rect x="245" y="150" width="234" height="135" rx="6" fill="#5b7f95" fill-opacity="0.08" stroke="#5b7f95" stroke-width="2" stroke-dasharray="8 5" />
+            <text x="362" y="180" class="plan-label">TV-bench assembly</text>
+            <text x="362" y="199" class="plan-small">clear 260 × 150 cm</text>
+            <text x="362" y="217" class="plan-small">move mobile furniture</text>
+
+            <rect x="280" y="245" width="120" height="38" rx="5" fill="#e8e4dc" stroke="#7a817b" stroke-width="2" stroke-dasharray="5 4" />
+            <text x="340" y="268" class="plan-small">Mobile desk / cart</text>
+
+            <text x="165" y="163" class="plan-small">Open flexible</text>
+            <text x="165" y="181" class="plan-small">area</text>
+
+            <path d="M110 305V80H650V305" fill="none" stroke="#3f3a33" stroke-width="6" stroke-linecap="square" />
+            <path d="M110 305H155M236 305H650" fill="none" stroke="#3f3a33" stroke-width="6" stroke-linecap="square" />
+            <path d="M155 305V224" fill="none" stroke="#8a6742" stroke-width="4" />
+            <path d="M236 305A81 81 0 0 0 155 224" fill="none" stroke="#8a6742" stroke-width="2" stroke-dasharray="4 4" />
+            <circle cx="155" cy="305" r="4" fill="#8a6742" />
+            <text x="195" y="335" class="plan-label">Entrance</text>
+            <text x="195" y="353" class="plan-small">near south-west corner</text>
+
+            <path d="M110 55H650" fill="none" stroke="#7a817b" stroke-width="1" marker-start="url(#dimension-arrow)" marker-end="url(#dimension-arrow)" />
+            <path d="M110 60V75M650 60V75" fill="none" stroke="#7a817b" stroke-width="1" />
+            <text x="380" y="43" class="plan-dim">6.0 m</text>
+            <path d="M80 80V305" fill="none" stroke="#7a817b" stroke-width="1" marker-start="url(#dimension-arrow)" marker-end="url(#dimension-arrow)" />
+            <path d="M85 80H105M85 305H105" fill="none" stroke="#7a817b" stroke-width="1" />
+            <text x="53" y="192" class="plan-dim" transform="rotate(-90 53 192)">2.5 m</text>
+
+            <text x="695" y="72" class="plan-dim">N</text>
+            <path d="M695 125V96" stroke="#1d2923" stroke-width="2" />
+            <path d="M695 82L688 96H702Z" fill="#1d2923" />
+          </svg>
+        </div>
+        <div class="room-plan-legend" aria-label="Room plan legend">
+          <span><i class="legend-swatch legend-fixed"></i>Fixed workbench</span>
+          <span><i class="legend-swatch legend-mobile"></i>Mobile furniture</span>
+          <span><i class="legend-swatch legend-assembly"></i>Temporary assembly clearance</span>
+          <span><i class="legend-swatch legend-storage"></i>Built-in storage</span>
+        </div>
+        <p class="room-plan-note"><strong>Layout note:</strong> the dashed assembly area is temporary. Move the mobile desk, cart, and bicycle stand to clear it, while keeping the entrance and wardrobe access unobstructed.</p>
+      </section>
 
       <footer>
         <span>Concept visualisations, not fabrication drawings.</span>
